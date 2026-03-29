@@ -12,10 +12,8 @@ const eventTypeRoutes = require('./routes/eventTypes');
 const bookingRoutes = require('./routes/bookings');
 
 const app = express(); // ✅ CREATE APP FIRST
-app.post('/api/auth/register', (req, res) => {
-    console.log('🔥 REGISTER ROUTE HIT');
-    res.json({ success: true });
-});
+// ⚠️ DO NOT add any routes before app.use(cors(...)) below!
+// Routes placed before CORS middleware won't have CORS headers → browser blocks them.
 
 /* =====================================================
    ✅ CLEAN & WORKING CORS CONFIG
